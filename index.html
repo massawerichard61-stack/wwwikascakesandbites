@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IkasCakeandBites — Tabata Kisukuru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cocoa:#3D2314;
+    --cocoa-light:#5A3822;
+    --cream:#FFF8EC;
+    --raspberry:#D6336C;
+    --raspberry-dark:#B02556;
+    --honey:#E8A33D;
+    --blush:#FBE4E9;
+    --ink:#2B1B12;
+    --paper:#FFFDF8;
+    --line: rgba(61,35,20,0.14);
+    --shadow: 0 14px 34px rgba(61,35,20,0.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    margin:0 0 .4em 0;
+    color:var(--cocoa);
+    line-height:1.08;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'Caveat',cursive;
+    font-size:1.5rem;
+    color:var(--raspberry);
+    display:inline-block;
+    transform:rotate(-3deg);
+    margin-bottom:.2em;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;
+    background:var(--raspberry);
+    color:#fff;
+    font-weight:600;
+    padding:.85em 1.6em;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    font-size:1rem;
+    font-family:'Work Sans',sans-serif;
+    box-shadow:0 8px 20px rgba(214,51,108,0.32);
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(214,51,108,0.4);}
+  .btn.ghost{
+    background:transparent;
+    color:var(--cocoa);
+    border:2px solid var(--cocoa);
+    box-shadow:none;
+  }
+  .btn.ghost:hover{background:var(--cocoa);color:var(--cream);}
+  section{padding:88px 0;}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,248,236,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:16px;padding-bottom:16px;
+  }
+  .brand{font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;color:var(--cocoa);display:flex;align-items:center;gap:.5em;}
+  .brand span{color:var(--raspberry);font-style:italic;font-weight:500;}
+  .navlinks{display:flex;gap:28px;font-weight:500;}
+  .navlinks a{position:relative;padding:4px 0;}
+  .navlinks a::after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--raspberry);transition:width .25s ease;}
+  .navlinks a:hover::after{width:100%;}
+  .navtoggle{display:none;background:none;border:none;font-size:1.6rem;color:var(--cocoa);cursor:pointer;}
+  @media(max-width:760px){
+    .navlinks{position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;padding:18px 24px;gap:16px;border-bottom:1px solid var(--line);display:none;}
+    .navlinks.open{display:flex;}
+    .navtoggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:70px 0 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
+  }
+  .hero h1{font-size:clamp(2.4rem,4.6vw,3.6rem);font-style:italic;font-weight:600;}
+  .hero p.lead{font-size:1.12rem;max-width:46ch;color:var(--cocoa-light);margin-bottom:1.6em;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .pin-tag{
+    display:inline-flex;align-items:center;gap:.5em;
+    background:var(--blush);
+    color:var(--raspberry-dark);
+    font-weight:600;font-size:.85rem;letter-spacing:.04em;
+    padding:.5em 1em;border-radius:999px;
+    margin-bottom:1.2em;
+  }
+  .pin-tag svg{width:14px;height:14px;}
+
+  .hero-art{position:relative;height:380px;}
+  .polaroid{
+    position:absolute;background:#fff;padding:10px 10px 34px;
+    border-radius:6px;box-shadow:var(--shadow);
+    width:190px;
+  }
+  .polaroid .swatch{
+    width:100%;aspect-ratio:1/1;border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:2.6rem;
+  }
+  .polaroid figcaption{font-family:'Caveat',cursive;font-size:1.2rem;color:var(--cocoa);text-align:center;margin-top:8px;}
+  .p1{top:0;left:10px;transform:rotate(-7deg);background:linear-gradient(160deg,var(--honey),#f4c579);}
+  .p1 .swatch{background:linear-gradient(160deg,#f6d9a0,#efb457);}
+  .p2{top:40px;right:0;transform:rotate(6deg);z-index:2;}
+  .p2 .swatch{background:linear-gradient(160deg,var(--blush),#f6c6d1);}
+  .p3{bottom:0;left:60px;transform:rotate(3deg);}
+  .p3 .swatch{background:linear-gradient(160deg,#e9d2ba,#d7ac7f);}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start;}
+  .about-badge{
+    width:130px;height:130px;border-radius:50%;
+    background:conic-gradient(from 200deg,var(--raspberry),var(--honey),var(--raspberry));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-family:'Caveat',cursive;font-size:1.1rem;text-align:center;padding:10px;
+  }
+  .about-list{list-style:none;padding:0;margin:1.4em 0 0;display:grid;gap:14px;}
+  .about-list li{display:flex;gap:12px;align-items:flex-start;}
+  .about-list li b{color:var(--cocoa);}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--raspberry);margin-top:8px;flex-shrink:0;}
+
+  /* ---------- MENU / MENU BOARD ---------- */
+  .menu{background:var(--cocoa);color:var(--cream);position:relative;}
+  .menu .eyebrow{color:var(--honey);}
+  .menu h2{color:var(--cream);}
+  .menu-sub{color:#e5d3c2;max-width:52ch;margin-bottom:2.4em;}
+  .board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
+  .board-card{
+    background:rgba(255,248,236,0.05);
+    border:1px dashed rgba(255,248,236,0.35);
+    border-radius:14px;padding:22px 22px 20px;
+    position:relative;
+  }
+  .board-card h3{color:var(--cream);font-size:1.25rem;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
+  .board-card .price{font-family:'Caveat',cursive;color:var(--honey);font-size:1.6rem;white-space:nowrap;}
+  .board-card p{color:#dcc7b3;font-size:.95rem;margin:.5em 0 0;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:2.2em;}
+  .upload-wrap{
+    border:2px dashed var(--raspberry);
+    border-radius:14px;
+    padding:12px 18px;
+    display:flex;align-items:center;gap:12px;
+    background:var(--blush);
+  }
+  .upload-wrap label{font-weight:600;color:var(--raspberry-dark);cursor:pointer;display:flex;align-items:center;gap:8px;}
+  .upload-wrap input[type=file]{display:none;}
+  #cork{
+    background:#e7cba0;
+    border-radius:18px;
+    padding:34px 26px;
+    box-shadow:inset 0 2px 10px rgba(61,35,20,0.18);
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:26px 22px;
+    min-height:180px;
+  }
+  .empty-note{
+    grid-column:1/-1;text-align:center;color:var(--cocoa-light);
+    font-family:'Caveat',cursive;font-size:1.3rem;padding:30px 0;
+  }
+  .gpolaroid{
+    background:#fff;padding:8px 8px 28px;border-radius:4px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.22);
+    position:relative;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .gpolaroid:hover{transform:scale(1.04) rotate(0deg) !important;box-shadow:0 16px 28px rgba(0,0,0,0.28);z-index:5;}
+  .gpolaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px;}
+  .gpolaroid .pin{
+    position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+    width:18px;height:18px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ff8fa8, var(--raspberry-dark));
+    box-shadow:0 3px 5px rgba(0,0,0,0.35);
+  }
+  .gpolaroid figcaption{font-family:'Caveat',cursive;text-align:center;font-size:1.05rem;color:var(--cocoa);margin-top:6px;}
+  .gpolaroid .remove{
+    position:absolute;bottom:4px;right:6px;
+    background:none;border:none;color:#c98;font-size:.75rem;cursor:pointer;
+    font-family:'Work Sans',sans-serif;text-decoration:underline;
+  }
+
+  /* ---------- MAONI / REVIEWS ---------- */
+  .reviews{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .reviews-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start;}
+  @media(max-width:800px){.reviews-grid{grid-template-columns:1fr;}}
+  .review-form-card{
+    background:var(--blush);border-radius:16px;padding:28px 26px;
+  }
+  .review-form-card h3{font-size:1.2rem;margin-bottom:.3em;}
+  .review-form-card .ticket-sub{margin-bottom:1.2em;text-align:left;}
+  .stars-input{display:flex;gap:6px;margin-bottom:4px;}
+  .stars-input button{
+    background:none;border:none;font-size:1.6rem;line-height:1;cursor:pointer;
+    color:var(--line);padding:0;transition:color .15s ease, transform .15s ease;
+  }
+  .stars-input button.active,.stars-input button:hover{color:var(--honey);transform:scale(1.12);}
+  .review-form-card form{display:grid;gap:14px;margin-top:10px;}
+  .review-form-card .btn{width:100%;justify-content:center;}
+  #reviewsList{display:grid;gap:16px;max-height:520px;overflow-y:auto;padding-right:4px;}
+  .review-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    box-shadow:0 6px 16px rgba(61,35,20,0.06);
+  }
+  .review-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;}
+  .review-top b{color:var(--cocoa);}
+  .review-stars{color:var(--honey);letter-spacing:2px;font-size:1.05rem;}
+  .review-date{font-size:.78rem;color:var(--cocoa-light);}
+  .review-text{font-size:.95rem;color:var(--ink);margin:0;}
+  .avg-badge{
+    display:flex;align-items:center;gap:12px;margin-bottom:18px;
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;
+  }
+  .avg-badge .num{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:700;color:var(--cocoa);}
+  .avg-badge .stars-display{color:var(--honey);font-size:1.2rem;letter-spacing:2px;}
+  .avg-badge .count{font-size:.82rem;color:var(--cocoa-light);}
+
+
+  .order{background:var(--blush);}
+  .ticket{
+    background:var(--paper);
+    max-width:640px;margin:0 auto;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:38px 34px 30px;
+    position:relative;
+  }
+  .ticket::before,.ticket::after{
+    content:'';position:absolute;top:50%;width:26px;height:26px;
+    background:var(--blush);border-radius:50%;transform:translateY(-50%);
+  }
+  .ticket::before{left:-13px;}
+  .ticket::after{right:-13px;}
+  .ticket h2{text-align:center;font-size:1.6rem;}
+  .ticket-sub{text-align:center;color:var(--cocoa-light);margin-bottom:1.8em;font-size:.95rem;}
+  form.order-form{display:grid;gap:16px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:560px){.row2{grid-template-columns:1fr;}}
+  .field label{display:block;font-weight:600;font-size:.88rem;color:var(--cocoa);margin-bottom:6px;}
+  .field input,.field select,.field textarea{
+    width:100%;padding:.75em .9em;border-radius:10px;
+    border:1.5px solid var(--line);background:#fff;
+    font-family:'Work Sans',sans-serif;font-size:.96rem;color:var(--ink);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--raspberry);
+  }
+  .field textarea{resize:vertical;min-height:70px;}
+  .order-form .btn{width:100%;justify-content:center;margin-top:6px;font-size:1.05rem;}
+  .order-note{font-size:.82rem;color:var(--cocoa-light);text-align:center;margin-top:10px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch;}
+  .contact-card{
+    background:var(--cocoa);color:var(--cream);border-radius:18px;padding:36px;
+    display:flex;flex-direction:column;gap:22px;justify-content:center;
+  }
+  .contact-item{display:flex;gap:14px;align-items:flex-start;}
+  .contact-item svg{width:22px;height:22px;flex-shrink:0;color:var(--honey);margin-top:2px;}
+  .contact-item b{display:block;color:#fff;}
+  .contact-item span{color:#e5d3c2;font-size:.95rem;}
+  .map-frame{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);min-height:280px;}
+  .map-frame iframe{width:100%;height:100%;min-height:280px;border:0;}
+  @media(max-width:800px){.contact .wrap,.hero .wrap,.about .wrap{grid-template-columns:1fr;}
+    .hero-art{height:300px;margin-top:20px;}
+  }
+
+  footer{background:var(--cocoa);color:#cbb8a5;text-align:center;padding:26px 0;font-size:.85rem;}
+  footer b{color:var(--cream);}
+
+  .wa-float{
+    position:fixed;bottom:22px;right:22px;z-index:60;
+    background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 22px rgba(0,0,0,0.3);
+    transition:transform .2s ease;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+  .wa-float svg{width:28px;height:28px;}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">🎂 <span>Ikas</span>CakeandBites</div>
+    <div class="navlinks" id="navlinks">
+      <a href="#nyumbani">Nyumbani</a>
+      <a href="#kuhusu">Kuhusu Sisi</a>
+      <a href="#menyu">Menyu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#maoni">Maoni</a>
+      <a href="#oda">Weka Oda</a>
+      <a href="#mawasiliano">Mawasiliano</a>
+    </div>
+    <button class="navtoggle" id="navtoggle" aria-label="Fungua menyu">☰</button>
+  </nav>
+</header>
+
+<section class="hero" id="nyumbani">
+  <div class="wrap">
+    <div class="reveal in">
+      <div class="pin-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7.5 8-13a8 8 0 1 0-16 0c0 5.5 8 13 8 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Tabata Kisukuru, Dar es Salaam
+      </div>
+      <h1>Keki tamu na vitafunwa vya kila siku, moja kwa moja kutoka jikoni letu</h1>
+      <p class="lead">Tunapika keki za harusi, birthday, na vitafunwa mbalimbali kwa mikono, kwa mapenzi na viungo bora. Agiza sasa, tukuletee siku uliyoichagua.</p>
+      <div class="hero-cta">
+        <a href="#oda" class="btn">Weka Oda Sasa →</a>
+        <a href="#menyu" class="btn ghost">Angalia Menyu</a>
+      </div>
+    </div>
+    <div class="hero-art reveal in">
+      <figure class="polaroid p1"><div class="swatch">🍰</div><figcaption>Keki ya Chokoleti</figcaption></figure>
+      <figure class="polaroid p2"><div class="swatch">🧁</div><figcaption>Cupcakes</figcaption></figure>
+      <figure class="polaroid p3"><div class="swatch">🥐</div><figcaption>Vitafunwa</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="kuhusu">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="about-badge">Tangu<br>2018</div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Kuhusu Sisi</span>
+      <h2>Tunapika kwa mapenzi, tunauza kwa uaminifu</h2>
+      <p>IkasCakeandBites ni biashara ndogo ya kifamilia iliyoko Tabata Kisukuru, Dar es Salaam. Tunaamini keki nzuri haihitaji tu sukari na unga — inahitaji uangalifu. Kila oda tunayoipokea tunaipika kwa mikono siku hiyo hiyo au siku uliyoiomba, ili ibaki safi na tamu ifikapo kwako.</p>
+      <ul class="about-list">
+        <li><span class="dot"></span><div><b>Viungo safi</b> — hakuna vihifadhi visivyo vya lazima, kila kitu kinaandaliwa upya.</div></li>
+        <li><span class="dot"></span><div><b>Maagizo maalum</b> — keki za harusi, birthday, send-off, na matukio mengine.</div></li>
+        <li><span class="dot"></span><div><b>Uwasilishaji Dar es Salaam</b> — tunaweza kukuletea au uje ujichukulie Tabata Kisukuru.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menyu">
+  <div class="wrap">
+    <span class="eyebrow">Menyu Yetu</span>
+    <h2>Ubao wa Bei</h2>
+    <p class="menu-sub">Hizi ni baadhi ya bidhaa tunazouza mara kwa mara. Kama unataka kitu maalum kisichopo hapa, tuandikie kwenye fomu ya oda.</p>
+    <div class="board-grid">
+      <div class="board-card reveal">
+        <h3>Keki ya Chokoleti (Birthday) <span class="price">Kuanzia 50,000/=</span></h3>
+        <p>Keki laini ya chokoleti, ukubwa wa watu 8–10.</p>
+      </div>
+      <div class="board-card reveal">
+        <h3>Keki ya Vanilla (Birthday) <span class="price">Kuanzia 50,000/=</span></h3>
+        <p>Keki nyepesi ya vanilla na cream ya juu.</p>
+      </div>
+      <div class="board-card reveal">
+        <h3>Cupcakes (Dazani) <span class="price">15,000/=</span></h3>
+        <p>Vipande 12, ladha mchanganyiko.</p>
+      </div>
+      <div class="board-card reveal">
+        <h3>Keki ya Harusi / Send-off <span class="price">Kuanzia 600,000/=</span></h3>
+        <p>Muundo maalum kulingana na mahitaji yako.</p>
+      </div>
+      <div class="board-card reveal">
+        <h3>Sambusa (Dazani) <span class="price">6,000/=</span></h3>
+        <p>Nyama au mboga, zinazokaangwa siku ya oda.</p>
+      </div>
+      <div class="board-card reveal">
+        <h3>Mandazi (Dazani) <span class="price">4,000/=</span></h3>
+        <p>Mandazi laini, matamu kiasi.</p>
+      </div>
+      <div class="board-card reveal">
+        <h3>Chin-chin (Kilo) <span class="price">8,000/=</span></h3>
+        <p>Vitafunwa vikavu vya crunchy, vinafaa kwa sherehe.</p>
+      </div>
+      <div class="board-card reveal">
+        <h3>Cake Pops (10) <span class="price">10,000/=</span></h3>
+        <p>Vipande vidogo vya keki vilivyofunikwa chokoleti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div class="reveal">
+        <span class="eyebrow">Gallery</span>
+        <h2>Kazi Zetu</h2>
+      </div>
+      <div class="upload-wrap reveal">
+        <label for="fileInput">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M12 4l-5 5M12 4l5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          Pandisha Picha za Bidhaa
+        </label>
+        <input type="file" id="fileInput" accept="image/*" multiple>
+      </div>
+    </div>
+    <div id="cork">
+      <p class="empty-note" id="emptyNote">Bado hakuna picha — bofya "Pandisha Picha za Bidhaa" ili kuongeza picha za keki na vitafunwa vyako 📌</p>
+    </div>
+  </div></section>
+
+<section class="reviews" id="maoni">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Maoni ya Wateja</span>
+      <h2>Wateja Wanasema Nini</h2>
+      <p class="menu-sub" style="color:var(--cocoa-light);max-width:60ch;">Soma maoni ya wateja wetu kuhusu huduma na ubora wa bidhaa, au acha maoni yako baada ya kuonja bidhaa zetu.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-form-card reveal">
+        <h3>Acha Maoni Yako</h3>
+        <p class="ticket-sub">Tuambie ulivyoona huduma na ubora wa bidhaa zetu.</p>
+        <form id="reviewForm">
+          <div class="field">
+            <label for="revJina">Jina Lako</label>
+            <input type="text" id="revJina" required placeholder="Mfano: Neema Mushi">
+          </div>
+          <div class="field">
+            <label>Kiwango (Nyota)</label>
+            <div class="stars-input" id="starsInput">
+              <button type="button" data-val="1">★</button>
+              <button type="button" data-val="2">★</button>
+              <button type="button" data-val="3">★</button>
+              <button type="button" data-val="4">★</button>
+              <button type="button" data-val="5">★</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="revMaoni">Maoni Yako</label>
+            <textarea id="revMaoni" required placeholder="Andika hapa kuhusu huduma na ubora wa bidhaa..."></textarea>
+          </div>
+          <button type="submit" class="btn">Tuma Maoni</button>
+        </form>
+      </div>
+      <div class="reveal">
+        <div class="avg-badge" id="avgBadge" style="display:none;">
+          <div class="num" id="avgNum">0.0</div>
+          <div>
+            <div class="stars-display" id="avgStars">★★★★★</div>
+            <div class="count" id="avgCount">maoni 0</div>
+          </div>
+        </div>
+        <div id="reviewsList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="oda">
+  <div class="wrap">
+    <div class="ticket reveal">
+      <h2>🧾 Weka Oda Yako</h2>
+      <p class="ticket-sub">Jaza fomu hapa chini — utaunganishwa moja kwa moja na WhatsApp yetu kuthibitisha oda yako.</p>
+      <form class="order-form" id="orderForm">
+        <div class="row2">
+          <div class="field">
+            <label for="jina">Jina Lako</label>
+            <input type="text" id="jina" required placeholder="Mfano: Amina Juma">
+          </div>
+          <div class="field">
+            <label for="simu">Namba ya Simu</label>
+            <input type="tel" id="simu" required placeholder="07XX XXX XXX">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="bidhaa">Bidhaa Unayotaka</label>
+            <select id="bidhaa" required>
+              <option value="">-- Chagua Bidhaa --</option>
+              <option>Keki ya Chokoleti</option>
+              <option>Keki ya Vanilla</option>
+              <option>Cupcakes</option>
+              <option>Keki ya Harusi / Send-off</option>
+              <option>Sambusa</option>
+              <option>Mandazi</option>
+              <option>Chin-chin</option>
+              <option>Cake Pops</option>
+              <option>Nyingine (eleza chini)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="kiasi">Kiasi</label>
+            <input type="text" id="kiasi" required placeholder="Mfano: Keki 1, dazani 2">
+          </div>
+        </div>
+        <div class="field">
+          <label for="tarehe">Tarehe Unayohitaji</label>
+          <input type="date" id="tarehe">
+        </div>
+        <div class="field">
+          <label for="maelezo">Maelezo ya Ziada (hiari)</label>
+          <textarea id="maelezo" placeholder="Mfano: Andika 'Happy Birthday Fatma' juu ya keki"></textarea>
+        </div>
+        <button type="submit" class="btn">Tuma Oda kupitia WhatsApp 📲</button>
+      </form>
+      <p class="order-note">Baada ya kubofya, WhatsApp itafunguka na ujumbe wako tayari umeandikwa — bonyeza tu "Tuma".</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="mawasiliano">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <h2 style="color:#fff;">Mawasiliano</h2>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7.5 8-13a8 8 0 1 0-16 0c0 5.5 8 13 8 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <div><b>Location</b><span>Tabata Kisukuru, Dar es Salaam, Tanzania</span></div>
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.78.68 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.25a2 2 0 0 1 2.11-.45c.84.33 1.72.56 2.62.68A2 2 0 0 1 22 16.92z"/></svg>
+        <div><b>Simu / WhatsApp</b><span id="phoneDisplay">0788 099 885</span></div>
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <div><b>Muda wa Kufungua</b><span>Jumatatu – Jumapili: 7:00 AM – 8:00 PM</span></div>
+      </div>
+      <a href="#oda" class="btn" style="align-self:flex-start;">Weka Oda Sasa</a>
+    </div>
+    <div class="map-frame reveal">
+      <iframe
+        src="https://www.google.com/maps?q=Tabata+Kisukuru,+Dar+es+Salaam,+Tanzania&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ramani ya Tabata Kisukuru"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>IkasCakeandBites</b> · Tabata Kisukuru, Dar es Salaam · © <span id="year"></span></div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" aria-label="Wasiliana WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.8c1.8 1 3.9 1.6 6.3 1.6 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.6 1.1 1.1-4.5-.3-.4C5.2 17.7 4.6 16.4 4.6 15 4.6 9 9.7 4 16 4s11.4 5 11.4 11-5.1 10.8-11.4 10.8zm6-8.2c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7 0-.3-.1-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script>
+  // ============ MABADILIKO RAHISI: badilisha hapa ============
+  const CONFIG = {
+    businessName: "IkasCakeandBites",
+    phoneDisplay: "0788 099 885",
+    whatsappNumber: "255788099885", // bila + wala nafasi
+    // ---- Supabase: bandika Project URL na anon key yako hapa ----
+    supabaseUrl: "https://xhyujidppzxqksbrfrtu.supabase.co",
+    supabaseAnonKey: "sb_publishable_0qLiyjIIzz3_cDPXnbhzFw_4NymknXi"
+  };
+  document.getElementById('phoneDisplay').textContent = CONFIG.phoneDisplay;
+  document.getElementById('waFloat').href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Habari, ningependa kuuliza kuhusu bidhaa zenu.')}`;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ============ NAV TOGGLE ============
+  const navtoggle = document.getElementById('navtoggle');
+  const navlinks = document.getElementById('navlinks');
+  navtoggle.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  // ============ SCROLL REVEAL ============
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ============ GALLERY UPLOAD (HIFADHI YA KUDUMU KUPITIA SUPABASE) ============
+  const fileInput = document.getElementById('fileInput');
+  const cork = document.getElementById('cork');
+  const emptyNote = document.getElementById('emptyNote');
+  const BUCKET = 'gallery';
+
+  let sb = null;
+  let supabaseReady = false;
+  if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey &&
+      !CONFIG.supabaseUrl.includes('PASTE') && !CONFIG.supabaseAnonKey.includes('PASTE') &&
+      window.supabase) {
+    sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+    supabaseReady = true;
+  }
+
+  // Punguza ukubwa wa picha kabla ya kuhifadhi (max 900px upana, JPEG 75%)
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => resolve(blob), 'image/jpeg', 0.75);
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function showEmpty(msg) {
+    emptyNote.textContent = msg;
+    emptyNote.style.display = 'block';
+  }
+
+  async function loadGalleryFromStorage() {
+    if (!supabaseReady) {
+      showEmpty('Gallery bado haijaunganishwa na hifadhi ya kudumu. Weka Supabase URL na anon key kwenye CONFIG.');
+      return;
+    }
+    showEmpty('Inapakia picha…');
+    try {
+      const { data, error } = await sb.storage.from(BUCKET).list('', {
+        sortBy: { column: 'created_at', order: 'asc' }
+      });
+      if (error) throw error;
+      const files = (data || []).filter(f => f.name && !f.name.startsWith('.'));
+      if (!files.length) {
+        showEmpty('Bado hakuna picha — bofya "Pandisha Picha za Bidhaa" ili kuongeza picha za keki na vitafunwa vyako 📌');
+        return;
+      }
+      emptyNote.style.display = 'none';
+      files.forEach(f => {
+        const { data: urlData } = sb.storage.from(BUCKET).getPublicUrl(f.name);
+        addPolaroid(urlData.publicUrl, f.name, f.name);
+      });
+    } catch (err) {
+      showEmpty('Imeshindikana kupakia picha. Angalia mipangilio ya Supabase.');
+    }
+  }
+
+  fileInput.addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+    if (!supabaseReady) {
+      alert('Gallery bado haijaunganishwa na hifadhi ya kudumu. Wasiliana na msimamizi wa tovuti.');
+      fileInput.value = '';
+      return;
+    }
+    emptyNote.style.display = 'none';
+    for (const file of files) {
+      try {
+        const blob = await compressImage(file);
+        const safeName = Date.now() + '_' + Math.random().toString(36).slice(2, 8) + '.jpg';
+        const { error } = await sb.storage.from(BUCKET).upload(safeName, blob, {
+          contentType: 'image/jpeg',
+          cacheControl: '3600'
+        });
+        if (error) throw error;
+        const { data: urlData } = sb.storage.from(BUCKET).getPublicUrl(safeName);
+        addPolaroid(urlData.publicUrl, file.name, safeName);
+      } catch (err) {
+        alert('Imeshindikana kupandisha picha "' + file.name + '". Jaribu tena au tumia picha ndogo zaidi.');
+      }
+    }
+    fileInput.value = '';
+  });
+
+  function addPolaroid(src, name, key) {
+    const fig = document.createElement('figure');
+    fig.className = 'gpolaroid';
+    const rot = (Math.random() * 10 - 5).toFixed(1);
+    fig.style.transform = `rotate(${rot}deg)`;
+    fig.innerHTML = `
+      <div class="pin"></div>
+      <img src="${src}" alt="Picha ya bidhaa">
+      <figcaption>${name.replace(/\.[^/.]+$/, "").slice(0,22)}</figcaption>
+      <button class="remove" type="button">Futa</button>
+    `;
+    fig.querySelector('.remove').addEventListener('click', async () => {
+      if (supabaseReady) {
+        try { await sb.storage.from(BUCKET).remove([key]); } catch (err) { /* endelea kuondoa kwenye skrini hata kama hifadhi imeshindikana */ }
+      }
+      fig.remove();
+      if (!cork.querySelector('.gpolaroid')) {
+        showEmpty('Bado hakuna picha — bofya "Pandisha Picha za Bidhaa" ili kuongeza picha za keki na vitafunwa vyako 📌');
+      }
+    });
+    cork.appendChild(fig);
+  }
+
+  loadGalleryFromStorage();
+
+  // ============ MAONI YA WATETEJA ============
+  let reviews = [
+    { jina: "Neema Mushi", rating: 5, maoni: "Keki ilikuwa tamu sana na huduma ilikuwa ya haraka. Nitaagiza tena!", tarehe: "Julai 2026" },
+    { jina: "Ramadhani Kilonzo", rating: 5, maoni: "Sambusa zao ni bora Tabata. Zinapikwa vizuri na hazina mafuta mengi.", tarehe: "Juni 2026" },
+    { jina: "Fatma Iddi", rating: 4, maoni: "Keki ya harusi ilikuwa nzuri, muundo ulikuwa kama nilivyotaka. Uwasilishaji ulichelewa kidogo lakini bidhaa ilikuwa bora.", tarehe: "Mei 2026" }
+  ];
+
+  const starsInput = document.getElementById('starsInput');
+  let selectedRating = 0;
+  starsInput.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedRating = parseInt(btn.dataset.val);
+      starsInput.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('active', parseInt(b.dataset.val) <= selectedRating);
+      });
+    });
+  });
+
+  function renderReviews() {
+    const list = document.getElementById('reviewsList');
+    list.innerHTML = '';
+    reviews.slice().reverse().forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      card.innerHTML = `
+        <div class="review-top">
+          <b>${r.jina}</b>
+          <span class="review-date">${r.tarehe}</span>
+        </div>
+        <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+        <p class="review-text">${r.maoni}</p>
+      `;
+      list.appendChild(card);
+    });
+
+    const avgBadge = document.getElementById('avgBadge');
+    if (reviews.length) {
+      const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
+      avgBadge.style.display = 'flex';
+      document.getElementById('avgNum').textContent = avg.toFixed(1);
+      document.getElementById('avgStars').textContent = '★'.repeat(Math.round(avg)) + '☆'.repeat(5 - Math.round(avg));
+      document.getElementById('avgCount').textContent = `kutoka maoni ${reviews.length}`;
+    }
+  }
+  renderReviews();
+
+  document.getElementById('reviewForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const jina = document.getElementById('revJina').value.trim();
+    const maoni = document.getElementById('revMaoni').value.trim();
+    if (!selectedRating) { alert('Tafadhali chagua nyota kabla ya kutuma maoni.'); return; }
+    reviews.push({
+      jina, rating: selectedRating, maoni,
+      tarehe: new Date().toLocaleDateString('sw-TZ', { month: 'long', year: 'numeric' })
+    });
+    renderReviews();
+    this.reset();
+    selectedRating = 0;
+    starsInput.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  });
+
+  // ============ ORDER FORM -> WHATSAPP ============
+  document.getElementById('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const jina = document.getElementById('jina').value.trim();
+    const simu = document.getElementById('simu').value.trim();
+    const bidhaa = document.getElementById('bidhaa').value;
+    const kiasi = document.getElementById('kiasi').value.trim();
+    const tarehe = document.getElementById('tarehe').value;
+    const maelezo = document.getElementById('maelezo').value.trim();
+
+    let msg = `Habari ${CONFIG.businessName}! Napenda kuweka oda:%0A`;
+    msg += `👤 Jina: ${jina}%0A`;
+    msg += `📞 Simu: ${simu}%0A`;
+    msg += `🎂 Bidhaa: ${bidhaa}%0A`;
+    msg += `🔢 Kiasi: ${kiasi}%0A`;
+    if (tarehe) msg += `📅 Tarehe: ${tarehe}%0A`;
+    if (maelezo) msg += `📝 Maelezo: ${maelezo}%0A`;
+
+    window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
